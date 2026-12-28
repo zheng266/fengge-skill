@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 日志与临时产物
+*.log
+_work/tmp/
+*_tmp.*/
+
+# 未压缩的切片语料（由 tools/build_chunks.py 生成，随包发布的是 chunks.jsonl.zip）
+skills/*/data/chunks.jsonl
+
+# 构建产物 zip 不入库（发布包走 GitHub Release）
+*.zip
+!skills/maritime-law-rule-navigator/data/chunks.jsonl.zip
