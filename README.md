@@ -34,12 +34,27 @@ fengge-skill/
 │           ├── coverage.tsv      # 逐件覆盖度
 │           └── library_path.txt  # 原法规库路径配置（可选）
 ├── source/                       # 原始法规库清单与说明
+│   ├── 法规库说明.md             # 原始库完整说明：目录结构、时效要点表、缺口清单
 │   ├── MANIFEST.tsv
 │   ├── MANIFEST.json
+│   ├── download_log.jsonl        # 132 条下载成功记录（URL / 状态 / 页数 / 哈希）
 │   └── README.md
 └── tools/                        # 语料与清单的可复现构建脚本
     └── README.md
 ```
+
+## 原始法规库
+
+技能语料源自本地整理的**海事法规库**：140 件国际海事公约与中国现行海运法规（约 290MB）。
+
+| 说明 | 位置 |
+|---|---|
+| 完整说明（目录结构、2025–2026 时效要点、缺口清单） | [`source/法规库说明.md`](source/法规库说明.md) |
+| 结构化清单（16 字段，含来源 URL 与哈希） | [`source/MANIFEST.tsv`](source/MANIFEST.tsv) |
+| 下载日志（可核验、可增量重抓） | [`source/download_log.jsonl`](source/download_log.jsonl) |
+| 复现脚本 | [`tools/`](tools/) |
+
+原始文件本身**不入库**（体积大且多为付费或需登录来源），按清单中的来源 URL 重新抓取即可，流程见 `tools/README.md`。
 
 ## 安装方式
 

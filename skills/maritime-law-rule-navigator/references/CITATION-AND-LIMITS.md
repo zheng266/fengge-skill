@@ -50,7 +50,7 @@
 
 ## 五、可复现与核验
 
-- `data/index.json`：140 条元数据（与 `海事法规库/MANIFEST.json` 同源，增加 `coverage`、`granularity`、`text_chars`、`chunk_count`）。
+- `data/index.json`：140 条元数据（与原始法规库的 `MANIFEST.json` 同源；在 `fengge-skill` 仓库中对应 `source/MANIFEST.json`，增加 `coverage`、`granularity`、`text_chars`、`chunk_count`）。
 - `data/chunks.jsonl.zip`：10,235 个切片（压缩归档，内为逐行 JSONL，字段 `chunk_id, doc_id, chapter, article, pages, granularity, text`）。切片为法规原文逐字摘录，故以归档形式存放——不措辞改写，以保引用保真度；`scripts/search.py` 自动解压读取。
 - `data/coverage.tsv`：逐件覆盖度，便于核对哪些文件可检索、哪些需视觉读取。
 - 原始法规库根目录可通过 `--library` 或环境变量 `MARITIME_LAW_LIBRARY` 指定；`data/library_path.txt` 为本机默认路径。
