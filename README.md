@@ -1,5 +1,7 @@
 # fengge-skill
 
+[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue)](https://github.com/zheng266/fengge-skill/releases/tag/v1.0.0)
+
 面向国际航行船舶与海运商务领域的技能库（Skills Repository）。每个技能为一个可独立安装、独立检索、可审计的数据包，遵循统一的目录约定与引用规范。
 
 ## 技能索引
@@ -41,15 +43,24 @@ fengge-skill/
 
 ## 安装方式
 
-将目标技能目录整体放入技能目录即可（目录名需与 `SKILL.md` 中的 `name` / `slug` 一致）：
+### 方式一：下载 Release 安装包（推荐）
+
+从 [Releases v1.0.0](https://github.com/zheng266/fengge-skill/releases/tag/v1.0.0) 下载 `maritime-law-rule-navigator-v1.0.0.zip`，解压到技能目录（包内无顶层目录，目录名须与 `SKILL.md` 的 `name` / `slug` 一致）：
 
 ```bash
-# 用户级安装
-cp -R skills/maritime-law-rule-navigator ~/.workbuddy/skills/
-
-# 或直接解压发布包（包内无顶层目录）
-unzip maritime-law-rule-navigator.zip -d ~/.workbuddy/skills/maritime-law-rule-navigator/
+unzip maritime-law-rule-navigator-v1.0.0.zip -d ~/.workbuddy/skills/maritime-law-rule-navigator/
 ```
+
+### 方式二：从仓库克隆
+
+```bash
+git clone https://github.com/zheng266/fengge-skill.git
+cp -R fengge-skill/skills/maritime-law-rule-navigator ~/.workbuddy/skills/
+```
+
+### 方式三：直接使用目录
+
+将 `skills/maritime-law-rule-navigator/` 整体放入技能目录即可。
 
 ## 使用方式
 

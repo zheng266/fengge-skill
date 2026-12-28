@@ -16,6 +16,9 @@
 ## 典型重建流程
 
 ```bash
+# 0. 指定原始法规库根目录（140 件 PDF/DOCX/DOC，约 290MB）
+export MARITIME_LAW_LIBRARY=/path/to/海事法规库
+
 # 1. 按清单下载原始文件（已在库中的会跳过）
 python3 dl2.py items.tsv
 python3 dl2.py items_mot.tsv
@@ -23,13 +26,21 @@ python3 dl2.py items_mot.tsv
 # 2. 重建清单元数据
 python3 build_manifest.py
 
-# 3. 重建切片语料
+# 3. 重建切片语料（输出到 $MARITIME_SKILL_DIR，默认取仓库内 skills/maritime-law-rule-navigator）
 python3 build_chunks.py
 ```
 
+## 环境变量
+
+| 变量 | 作用 | 默认值 |
+|---|---|---|
+| `MARITIME_LAW_LIBRARY` | 原始法规库根目录 | `~/maritime-law-library` |
+| `MARITIME_SKILL_DIR` | 技能包输出目录 | 仓库内 `skills/maritime-law-rule-navigator` |
+
+所有脚本已改为环境变量驱动，仓库中不含任何本机绝对路径。
+
 ## 注意事项
 
-- 脚本内含本机绝对路径常量（如 `BASE`），迁移到其他机器时须按注释改为实际路径。
 - `build_chunks.py` 中的文本清洗规则必须保留换行符：早期版本把换行当空格删除，导致行首条号识别失效、漏切 1,093 处条边界。条起点判定放宽为“行首或句末标点之后”，两者缺一不可。
 - `dl2.py` 依赖 `curl` 子进程并校验下载结果，失败项会保留在 `items.tsv` 中待重试；成功记录写入 `download_log.jsonl` 用于去重。
 - 原始语料以 zip 归档存放，**不做措辞改写**：引文原文可能包含门禁扫描的敏感字词，改写会破坏引用保真度。
